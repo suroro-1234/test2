@@ -328,4 +328,921 @@
 
     .control-section {
       background: rgba(255, 255, 255, 0.22);
-      border:
+      border: 2px solid var(--shell-dark);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #4a473f;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* 난이도 3단 물리 버튼 */
+    .difficulty-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .phys-pill-btn {
+      padding: 9px 4px;
+      background: #6d6a75;
+      color: #f4f3ef;
+      border: 2px solid #3c3a42;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #3c3a42;
+      transition: all 0.08s;
+    }
+
+    .phys-pill-btn.active {
+      background: var(--btn-magenta);
+      border-color: var(--btn-magenta-dark);
+      box-shadow: 0 1px 0 var(--btn-magenta-dark);
+      transform: translateY(2px);
+    }
+
+    /* 새 미로 시작 버튼 */
+    .reset-btn {
+      width: 100%;
+      padding: 10px;
+      background: #3d3b42;
+      color: #fff;
+      border: 2px solid #1e1d21;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1e1d21;
+    }
+
+    .reset-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1e1d21;
+    }
+
+    /* 기기 환경 스위치 (색감 / 사운드) */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #36342e;
+    }
+
+    .switch-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-switch {
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 900;
+      background: #b0ab9c;
+      border: 2px solid #6e6a5e;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #2c2b26;
+    }
+
+    .mini-switch.active {
+      background: #2f2e33;
+      color: #fff;
+      border-color: #141417;
+    }
+
+    /* 휴대용 십자키 + A/B 버튼 영역 */
+    .handheld-pad-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px;
+      min-height: 140px;
+    }
+
+    /* 십자 방향키 */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 42px);
+      grid-template-rows: repeat(3, 42px);
+      gap: 0;
+    }
+
+    .dpad-btn {
+      background: var(--btn-dpad);
+      color: #cfcfd6;
+      border: 2px solid var(--btn-dpad-dark);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--btn-dpad-dark);
+      touch-action: manipulation;
+    }
+
+    .dpad-btn:active, .dpad-btn.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--btn-dpad-dark);
+      background: #404047;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; border-radius: 6px 6px 0 0; }
+    .dpad-left { grid-column: 1; grid-row: 2; border-radius: 6px 0 0 6px; }
+    .dpad-center {
+      grid-column: 2; grid-row: 2;
+      background: var(--btn-dpad);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dpad-center::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1f1f24;
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+    }
+    .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 6px 6px 0; }
+    .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 6px 6px; }
+
+    /* A / B 원형 물리 버튼 */
+    .ab-cluster {
+      display: flex;
+      gap: 14px;
+      transform: rotate(-22deg);
+    }
+
+    .ab-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b53b6e, var(--btn-magenta));
+      border: 3px solid var(--btn-magenta-dark);
+      box-shadow: 0 4px 0 var(--btn-magenta-dark);
+      cursor: pointer;
+    }
+
+    .ab-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--btn-magenta-dark);
+    }
+
+    .ab-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #4a473f;
+    }
+
+    /* [최하단] 게임기 하단 베젤 바 */
+    .bottom-bezel {
+      height: 54px;
+      padding: 0 24px;
+      border-top: 3px solid var(--shell-dark);
+      background: rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .rubber-btns {
+      display: flex;
+      gap: 18px;
+    }
+
+    .rubber-btn {
+      padding: 6px 16px;
+      background: #6c6975;
+      color: #f5f4f0;
+      border: 2px solid #3f3d45;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #3f3d45;
+      transform: rotate(-6deg);
+    }
+
+    .rubber-btn:active {
+      transform: rotate(-6deg) translateY(2px);
+      box-shadow: none;
+    }
+
+    .speaker-grille {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .model-stamp {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5e5b52;
+    }
+
+    .speaker-slots {
+      display: flex;
+      gap: 6px;
+      transform: rotate(-28deg);
+    }
+
+    .speaker-slots span {
+      width: 5px;
+      height: 24px;
+      background: #57544c;
+      border-radius: 3px;
+      box-shadow: inset 1px 1px 2px rgba(0,0,0,0.7);
+    }
+
+    /* =========================================================
+       5. 반응형 미디어 쿼리 (태블릿 / 모바일 375px 대응)
+       ========================================================= */
+    @media (max-width: 860px) {
+      .console-main {
+        flex-direction: column;
+      }
+
+      .lcd-housing {
+        flex: 0 0 54%;
+        border-right: none;
+        border-bottom: 4px solid var(--bezel-inner);
+        padding: 10px 12px;
+      }
+
+      .lcd-status-bar {
+        height: 32px;
+        font-size: 12px;
+        padding: 0 10px;
+      }
+
+      .status-group {
+        gap: 10px;
+      }
+
+      .control-bezel {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .control-section {
+        padding: 8px 10px;
+      }
+
+      .section-label {
+        margin-bottom: 6px;
+        font-size: 11px;
+      }
+
+      .handheld-pad-area {
+        min-height: 115px;
+        padding: 2px 0;
+      }
+
+      .dpad {
+        grid-template-columns: repeat(3, 38px);
+        grid-template-rows: repeat(3, 38px);
+      }
+
+      .ab-btn {
+        width: 42px;
+        height: 42px;
+      }
+
+      .top-bezel, .bottom-bezel {
+        height: 42px;
+        padding: 0 14px;
+      }
+
+      .top-engraving, .model-stamp {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="console-shell">
+    <!-- [최상단] 게임기 상단 베젤 바 -->
+    <header class="top-bezel">
+      <div class="power-indicator">
+        <span class="power-led" aria-hidden="true"></span>
+        <span>POWER ON</span>
+      </div>
+      <div class="top-engraving" data-slot="A"></div>
+    </header>
+
+    <!-- [중단] 좌측 게임기 액정 + 우측 조작부 -->
+    <main class="console-main">
+      <!-- 좌측: 게임기 액정 화면 -->
+      <section class="lcd-housing" aria-label="미로 게임기 액정 화면">
+        <div class="lcd-screen">
+          <!-- 액정 상단 상태바 -->
+          <div class="lcd-status-bar">
+            <div class="status-group">
+              <span>난이도: <strong id="statusDiff">보통</strong></span>
+              <span>시간: <strong id="statusTimer">00:00</strong></span>
+            </div>
+            <div>
+              <span>클리어: <strong id="statusClearCount">0</strong>판</span>
+            </div>
+          </div>
+
+          <!-- 픽셀 아트 미로 캔버스 -->
+          <div class="maze-viewport" id="mazeViewport">
+            <canvas id="mazeCanvas"></canvas>
+          </div>
+
+          <!-- [오버레이 1] 탈출 성공 알림창 -->
+          <div class="lcd-overlay" id="clearOverlay" role="dialog" aria-modal="true">
+            <div class="retro-dialog">
+              <h2>★ 미로 탈출 성공! ★</h2>
+              <p data-slot="C"></p>
+              <div class="clear-stats">
+                <div>클리어 난이도 : <span id="clearDiffText">보통</span></div>
+                <div>최종 걸린 시간 : <span id="clearTimeText">00분 00초</span></div>
+              </div>
+              <div class="dialog-actions">
+                <button type="button" class="lcd-btn" id="nextMazeBtn">▶ 다음 미로 도전</button>
+                <button type="button" class="lcd-btn secondary" id="levelUpBtn">▲ 난이도 올리기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- [오버레이 2] 보조 안내 미니 창 (조작 방법 / 게임기 소개) -->
+          <div class="lcd-overlay" id="infoOverlay" role="dialog" aria-modal="true">
+            <div class="retro-dialog">
+              <div class="dialog-tabs">
+                <button type="button" class="dialog-tab-btn active" data-tab="controls">조작 방법</button>
+                <button type="button" class="dialog-tab-btn" data-tab="about">게임기 소개</button>
+              </div>
+
+              <!-- 탭 1: 조작 방법 -->
+              <div class="tab-panel active" id="tab-controls">
+                <p>■ <strong>이동하기</strong><br />키보드 방향키(↑ ↓ ← →) 또는 W · A · S · D<br />또는 우측 게임기 십자 버튼 클릭</p>
+                <p>■ <strong>목표</strong><br />출발점(●)에서 출구(★)까지 길을 찾아 탈출!</p>
+                <p>■ <span data-slot="D"></span></p>
+              </div>
+
+              <!-- 탭 2: 게임기 소개 -->
+              <div class="tab-panel" id="tab-about">
+                <p>■ <strong data-slot="E"></strong></p>
+                <p data-slot="F"></p>
+                <p>■ <strong>버전 정보</strong> : <span data-slot="G"></span></p>
+              </div>
+
+              <div class="dialog-actions">
+                <button type="button" class="lcd-btn" id="closeInfoBtn">게임으로 돌아가기 (B)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측: 휴대용 게임기 조작부 -->
+      <aside class="control-bezel" aria-label="게임기 조작부">
+        <!-- [우측-1] 난이도 고르기 & 새 미로 시작 -->
+        <div class="control-section">
+          <div class="section-label">
+            <span>난이도 고르기</span>
+            <span>SELECT LEVEL</span>
+          </div>
+          <div class="difficulty-group" id="difficultyGroup">
+            <button type="button" class="phys-pill-btn" data-diff="easy">쉬움</button>
+            <button type="button" class="phys-pill-btn active" data-diff="normal">보통</button>
+            <button type="button" class="phys-pill-btn" data-diff="hard">어려움</button>
+          </div>
+          <button type="button" class="reset-btn" id="resetMazeBtn">새 미로 시작 (RESET)</button>
+        </div>
+
+        <!-- [우측-2] 기기 환경 스위치 (화면 색감 / 게임 소리) -->
+        <div class="control-section">
+          <div class="section-label">
+            <span>기기 환경 설정</span>
+            <span>SYSTEM</span>
+          </div>
+          <div class="switch-row">
+            <span>화면 색감</span>
+            <div class="toggle-group">
+              <button type="button" class="mini-switch active" data-theme="classic">초록 액정</button>
+              <button type="button" class="mini-switch" data-theme="pocket">흑백 액정</button>
+            </div>
+          </div>
+          <div class="switch-row">
+            <span>게임 소리</span>
+            <div class="toggle-group">
+              <button type="button" class="mini-switch active" id="soundOnBtn">ON</button>
+              <button type="button" class="mini-switch" id="soundOffBtn">OFF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- [우측-3] 휴대용 십자키 & A/B 물리 버튼 -->
+        <div class="handheld-pad-area">
+          <div class="dpad" role="group" aria-label="십자 방향키">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="위로 이동">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="왼쪽으로 이동">◀</button>
+            <div class="dpad-center" aria-hidden="true"></div>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="오른쪽으로 이동">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="아래로 이동">▼</button>
+          </div>
+
+          <div class="ab-cluster">
+            <div class="ab-wrap">
+              <button type="button" class="ab-btn" id="btnB" aria-label="B 버튼 (취소/닫기)"></button>
+              <span class="ab-label">B</span>
+            </div>
+            <div class="ab-wrap">
+              <button type="button" class="ab-btn" id="btnA" aria-label="A 버튼 (확인/다음)"></button>
+              <span class="ab-label">A</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- [최하단] 게임기 하단 베젤 바 -->
+    <footer class="bottom-bezel">
+      <div class="rubber-btns">
+        <button type="button" class="rubber-btn" id="openControlsBtn">조작 방법</button>
+        <button type="button" class="rubber-btn" id="openAboutBtn">게임기 소개</button>
+      </div>
+      <div class="speaker-grille">
+        <span class="model-stamp" data-slot="B"></span>
+        <div class="speaker-slots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       확정된 브랜드 및 안내 문구 데이터
+       ========================================================= */
+    const SITE_CONTENT = {
+      A: "classic pocket maze system",
+      B: "MODEL MZ-1985",
+      C: "축하합니다! 탈출 성공!",
+      D: "tip: 막다른 길에 갇히면 새 미로 시작을 눌러 보세요!",
+      E: "광고 없이 즐기는 고전 미로 찾기",
+      F: "실력이 녹슬었는지 테스트 해보세요!",
+      G: "v1.0"
+    };
+
+    function renderSiteContent() {
+      document.querySelectorAll('[data-slot]').forEach((el) => {
+        const key = el.getAttribute('data-slot');
+        const value = SITE_CONTENT[key];
+        if (value) {
+          el.textContent = value;
+        }
+      });
+    }
+
+    /* =========================================================
+       8비트 Web Audio 효과음 엔진 (외부 파일/API 불필요)
+       ========================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration, type = 'square', volume = 0.06) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // 브라우저 오디오 정책 예외 무시
+      }
+    }
+
+    const SFX = {
+      step: () => playTone(520, 0.05, 'square', 0.04),
+      bump: () => playTone(130, 0.08, 'sawtooth', 0.05),
+      click: () => playTone(680, 0.06, 'square', 0.05),
+      clear: () => {
+        [523, 659, 784, 1046].forEach((f, idx) => {
+          setTimeout(() => playTone(f, 0.14, 'square', 0.07), idx * 90);
+        });
+      }
+    };
+
+    /* =========================================================
+       미로 생성 및 게임 상태 관리
+       ========================================================= */
+    const DIFFICULTIES = {
+      easy:   { label: '쉬움',   size: 15, next: 'normal' },
+      normal: { label: '보통',   size: 23, next: 'hard' },
+      hard:   { label: '어려움', size: 31, next: 'easy' }
+    };
+
+    let currentDiff = 'normal';
+    let mazeGrid = [];
+    let visitedGrid = [];
+    let gridSize = DIFFICULTIES.normal.size;
+    let player = { x: 1, y: 1 };
+    let goal = { x: gridSize - 2, y: gridSize - 2 };
+
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isPaused = false;
+    let isCleared = false;
+    let clearCount = 0;
+
+    const canvas = document.getElementById('mazeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function generateMaze(size) {
+      const grid = Array.from({ length: size }, () => Array(size).fill(1));
+      const dirs = [
+        [0, -2], [2, 0], [0, 2], [-2, 0]
+      ];
+
+      function carve(cx, cy) {
+        grid[cy][cx] = 0;
+        const shuffled = dirs.slice().sort(() => Math.random() - 0.5);
+        for (const [dx, dy] of shuffled) {
+          const nx = cx + dx;
+          const ny = cy + dy;
+          if (nx > 0 && nx < size - 1 && ny > 0 && ny < size - 1 && grid[ny][nx] === 1) {
+            grid[cy + dy / 2][cx + dx / 2] = 0;
+            carve(nx, ny);
+          }
+        }
+      }
+
+      carve(1, 1);
+      return grid;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimerIfNeeded() {
+      if (isTimerRunning || isCleared || isPaused) return;
+      isTimerRunning = true;
+      timerInterval = setInterval(() => {
+        if (!isPaused && !isCleared) {
+          elapsedSeconds++;
+          document.getElementById('statusTimer').textContent = formatTime(elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+    }
+
+    function initGame(diffKey = currentDiff) {
+      currentDiff = diffKey;
+      gridSize = DIFFICULTIES[diffKey].size;
+      mazeGrid = generateMaze(gridSize);
+      visitedGrid = Array.from({ length: gridSize }, () => Array(gridSize).fill(false));
+
+      player = { x: 1, y: 1 };
+      goal = { x: gridSize - 2, y: gridSize - 2 };
+      visitedGrid[1][1] = true;
+
+      stopTimer();
+      elapsedSeconds = 0;
+      isCleared = false;
+      isPaused = false;
+
+      document.getElementById('statusDiff').textContent = DIFFICULTIES[diffKey].label;
+      document.getElementById('statusTimer').textContent = '00:00';
+      document.getElementById('clearOverlay').classList.remove('active');
+      document.getElementById('infoOverlay').classList.remove('active');
+
+      document.querySelectorAll('#difficultyGroup .phys-pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.diff === diffKey);
+      });
+
+      resizeAndDraw();
+    }
+
+    function resizeAndDraw() {
+      const viewport = document.getElementById('mazeViewport');
+      const maxW = viewport.clientWidth - 24;
+      const maxH = viewport.clientHeight - 24;
+      const rawSize = Math.max(180, Math.min(maxW, maxH));
+      const cellSize = Math.max(6, Math.floor(rawSize / gridSize));
+
+      canvas.width = cellSize * gridSize;
+      canvas.height = cellSize * gridSize;
+
+      drawMaze(cellSize);
+    }
+
+    function drawMaze(cellSize) {
+      const styles = getComputedStyle(document.body);
+      const colBg = styles.getPropertyValue('--lcd-bg').trim();
+      const colMid = styles.getPropertyValue('--lcd-mid').trim();
+      const colDark = styles.getPropertyValue('--lcd-dark').trim();
+      const colDarkest = styles.getPropertyValue('--lcd-darkest').trim();
+
+      ctx.fillStyle = colBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let y = 0; y < gridSize; y++) {
+        for (let x = 0; x < gridSize; x++) {
+          const px = x * cellSize;
+          const py = y * cellSize;
+
+          if (mazeGrid[y][x] === 1) {
+            ctx.fillStyle = colDarkest;
+            ctx.fillRect(px, py, cellSize, cellSize);
+            ctx.fillStyle = colDark;
+            ctx.fillRect(px, py, cellSize - 1, 1);
+          } else if (visitedGrid[y][x]) {
+            ctx.fillStyle = colMid;
+            const pad = Math.floor(cellSize * 0.34);
+            ctx.fillRect(px + pad, py + pad, cellSize - pad * 2, cellSize - pad * 2);
+          }
+        }
+      }
+
+      // 출발점 표시 (START)
+      ctx.strokeStyle = colDark;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1 * cellSize + 2, 1 * cellSize + 2, cellSize - 4, cellSize - 4);
+
+      // 도착점 표시 (GOAL)
+      const gx = goal.x * cellSize;
+      const gy = goal.y * cellSize;
+      ctx.fillStyle = colDark;
+      ctx.fillRect(gx + 2, gy + 2, cellSize - 4, cellSize - 4);
+      ctx.fillStyle = colBg;
+      ctx.fillRect(gx + Math.floor(cellSize * 0.3), gy + Math.floor(cellSize * 0.3), Math.ceil(cellSize * 0.4), Math.ceil(cellSize * 0.4));
+
+      // 플레이어 픽셀 캐릭터
+      const plx = player.x * cellSize;
+      const ply = player.y * cellSize;
+      const margin = Math.max(2, Math.floor(cellSize * 0.16));
+      ctx.fillStyle = colDarkest;
+      ctx.fillRect(plx + margin, ply + margin, cellSize - margin * 2, cellSize - margin * 2);
+    }
+
+    function movePlayer(dir) {
+      if (isCleared || isPaused) return;
+
+      const delta = {
+        up: [0, -1],
+        down: [0, 1],
+        left: [-1, 0],
+        right: [1, 0]
+      }[dir];
+
+      if (!delta) return;
+
+      startTimerIfNeeded();
+
+      const nx = player.x + delta[0];
+      const ny = player.y + delta[1];
+
+      if (mazeGrid[ny] && mazeGrid[ny][nx] === 0) {
+        player.x = nx;
+        player.y = ny;
+        visitedGrid[ny][nx] = true;
+        SFX.step();
+        const cellSize = canvas.width / gridSize;
+        drawMaze(cellSize);
+
+        if (player.x === goal.x && player.y === goal.y) {
+          handleClear();
+        }
+      } else {
+        SFX.bump();
+      }
+    }
+
+    function handleClear() {
+      isCleared = true;
+      stopTimer();
+      SFX.clear();
+
+      clearCount++;
+      document.getElementById('statusClearCount').textContent = clearCount;
+
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('clearDiffText').textContent = DIFFICULTIES[currentDiff].label;
+      document.getElementById('clearTimeText').textContent = `${mins}분 ${secs}초`;
+
+      const nextKey = DIFFICULTIES[currentDiff].next;
+      const levelUpBtn = document.getElementById('levelUpBtn');
+      levelUpBtn.textContent = currentDiff === 'hard'
+        ? '↺ 쉬움으로 돌아가기'
+        : `▲ 난이도 올리기 (${DIFFICULTIES[nextKey].label})`;
+
+      document.getElementById('clearOverlay').classList.add('active');
+    }
+
+    /* =========================================================
+       이벤트 바인딩 (키보드 WASD/방향키 + 우측 물리 버튼)
+       ========================================================= */
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInfoModal();
+        return;
+      }
+      if (e.key === 'Enter' && isCleared) {
+        SFX.click();
+        initGame(currentDiff);
+        return;
+      }
+
+      const codeMap = {
+        ArrowUp: 'up', KeyW: 'up',
+        ArrowDown: 'down', KeyS: 'down',
+        ArrowLeft: 'left', KeyA: 'left',
+        ArrowRight: 'right', KeyD: 'right'
+      };
+
+      const dir = codeMap[e.code];
+      if (dir) {
+        e.preventDefault();
+        const btnEl = document.querySelector(`.dpad-btn[data-dir="${dir}"]`);
+        if (btnEl) {
+          btnEl.classList.add('pressed');
+          setTimeout(() => btnEl.classList.remove('pressed'), 100);
+        }
+        movePlayer(dir);
+      }
+    });
+
+    document.querySelectorAll('.dpad-btn').forEach((btn) => {
+      let holdTimer = null;
+      const dir = btn.dataset.dir;
+
+      const startMove = (e) => {
+        e.preventDefault();
+        movePlayer(dir);
+        holdTimer = setInterval(() => movePlayer(dir), 130);
+      };
+      const stopMove = () => clearInterval(holdTimer);
+
+      btn.addEventListener('mousedown', startMove);
+      btn.addEventListener('touchstart', startMove, { passive: false });
+      btn.addEventListener('mouseup', stopMove);
+      btn.addEventListener('mouseleave', stopMove);
+      btn.addEventListener('touchend', stopMove);
+    });
+
+    document.querySelectorAll('#difficultyGroup .phys-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        initGame(btn.dataset.diff);
+      });
+    });
+
+    document.getElementById('resetMazeBtn').addEventListener('click', () => {
+      SFX.click();
+      initGame(currentDiff);
+    });
+
+    document.querySelectorAll('[data-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        const theme = btn.dataset.theme;
+        document.body.classList.toggle('theme-pocket', theme === 'pocket');
+        document.querySelectorAll('[data-theme]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.theme === theme);
+        });
+        drawMaze(canvas.width / gridSize);
+      });
+    });
+
+    document.getElementById('soundOnBtn').addEventListener('click', () => {
+      soundEnabled = true;
+      SFX.click();
+      document.getElementById('soundOnBtn').classList.add('active');
+      document.getElementById('soundOffBtn').classList.remove('active');
+    });
+
+    document.getElementById('soundOffBtn').addEventListener('click', () => {
+      soundEnabled = false;
+      document.getElementById('soundOffBtn').classList.add('active');
+      document.getElementById('soundOnBtn').classList.remove('active');
+    });
+
+    document.getElementById('nextMazeBtn').addEventListener('click', () => {
+      SFX.click();
+      initGame(currentDiff);
+    });
+
+    document.getElementById('levelUpBtn').addEventListener('click', () => {
+      SFX.click();
+      initGame(DIFFICULTIES[currentDiff].next);
+    });
+
+    function openInfoModal(tabName) {
+      if (isCleared) return;
+      SFX.click();
+      isPaused = true;
+      document.getElementById('infoOverlay').classList.add('active');
+      switchInfoTab(tabName);
+    }
+
+    function closeInfoModal() {
+      const infoEl = document.getElementById('infoOverlay');
+      if (!infoEl.classList.contains('active')) return;
+      SFX.click();
+      infoEl.classList.remove('active');
+      isPaused = false;
+    }
+
+    function switchInfoTab(tabName) {
+      document.querySelectorAll('.dialog-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      });
+    }
+
+    document.getElementById('openControlsBtn').addEventListener('click', () => openInfoModal('controls'));
+    document.getElementById('openAboutBtn').addEventListener('click', () => openInfoModal('about'));
+    document.getElementById('closeInfoBtn').addEventListener('click', closeInfoModal);
+
+    document.querySelectorAll('.dialog-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        switchInfoTab(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById('btnA').addEventListener('click', () => {
+      if (isCleared) {
+        SFX.click();
+        initGame(currentDiff);
+      } else if (document.getElementById('infoOverlay').classList.contains('active')) {
+        closeInfoModal();
+      } else {
+        SFX.click();
+      }
+    });
+
+    document.getElementById('btnB').addEventListener('click', () => {
+      if (document.getElementById('infoOverlay').classList.contains('active')) {
+        closeInfoModal();
+      } else {
+        SFX.click();
+      }
+    });
+
+    window.addEventListener('resize', resizeAndDraw);
+
+    // 초기 실행
+    renderSiteContent();
+    initGame('normal');
+  </script>
+</body>
+</html>
